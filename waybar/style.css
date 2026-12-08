@@ -1,0 +1,302 @@
+@import "mocha.css";
+* {
+    font-family: "Roboto", "MesloLGS Nerd Font Mono", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 0;
+}
+
+/* =========================
+   Bar shell
+   (floating pill look - pair with
+   the hyprland layerrule at the
+   bottom of this file's comments)
+========================= */
+
+window#waybar {
+    background: transparent;
+}
+
+#waybar {
+    background-color: alpha(@crust, 0.85);
+    color: @overlay0;
+    border: 1px solid alpha(@overlay1, 0.4);
+    border-radius: 16px;
+    margin: 6px 10px 0 10px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+#window {
+    margin: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+    color: @subtext1;
+}
+
+/* =========================
+   Buttons / generic hover
+========================= */
+
+button {
+    box-shadow: inset 0 -3px transparent;
+    border: none;
+    border-radius: 12px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+    background: alpha(@surface0, 0.6);
+    color: @mauve;
+    border-top: 2px solid @mauve;
+}
+
+/* =========================
+   Workspaces - animated pill
+========================= */
+
+#workspaces {
+    background-color: alpha(@mantle, 0.5);
+    margin: 6px 4px;
+    padding: 0 4px;
+    border-radius: 14px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    color: @overlay1;
+    background-color: transparent;
+    border-top: none;
+    transition: background-color 0.25s ease, color 0.25s ease,
+                padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease;
+}
+
+#workspaces button:hover {
+    background-color: alpha(@surface1, 0.6);
+    color: @rosewater;
+    border-top: none;
+}
+
+#workspaces button.active {
+    background-color: @mauve;
+    color: @crust;
+    padding: 0 16px;
+    box-shadow: 0 0 8px alpha(@mauve, 0.7);
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @crust;
+    animation: urgent-pulse 1s ease-in-out infinite;
+}
+
+@keyframes urgent-pulse {
+    0% {
+        box-shadow: 0 0 4px alpha(@red, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 14px alpha(@red, 0.95);
+    }
+    100% {
+        box-shadow: 0 0 4px alpha(@red, 0.5);
+    }
+}
+
+/* =========================
+   Common module pill styling
+========================= */
+
+#pulseaudio,
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#wireplumber,
+#tray,
+#network,
+#bluetooth,
+#mode,
+#scratchpad,
+#custom-vpn,
+#custom-recording {
+    margin: 6px 3px;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background-color: alpha(@mantle, 0.55);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease,
+                margin 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#pulseaudio:hover,
+#clock:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#temperature:hover,
+#backlight:hover,
+#wireplumber:hover,
+#network:hover,
+#bluetooth:hover,
+#custom-vpn:hover {
+    margin-top: 3px;
+    margin-bottom: 9px;
+    box-shadow: 0 4px 10px alpha(@base, 0.6);
+}
+
+/* =========================
+   Individual module colors
+   (glow instead of flat underline)
+========================= */
+
+#clock {
+    color: @maroon;
+    box-shadow: inset 0 -2px @maroon;
+}
+
+#clock.date {
+    color: @mauve;
+    box-shadow: inset 0 -2px @mauve;
+}
+
+#pulseaudio {
+    color: @blue;
+    box-shadow: inset 0 -2px @blue;
+}
+
+#network {
+    color: @yellow;
+    box-shadow: inset 0 -2px @yellow;
+}
+
+#bluetooth {
+    color: @sky;
+    box-shadow: inset 0 -2px @sky;
+}
+
+#backlight {
+    color: @mauve;
+    box-shadow: inset 0 -2px @mauve;
+}
+
+#battery {
+    color: @green;
+    box-shadow: inset 0 -2px @green;
+}
+
+#battery.warning {
+    color: @peach;
+    box-shadow: inset 0 -2px @peach;
+}
+
+#battery.critical {
+    color: @red;
+    box-shadow: inset 0 -2px @red;
+    animation: battery-critical-blink 1.2s ease-in-out infinite;
+}
+
+#battery.charging {
+    color: @green;
+    box-shadow: inset 0 -2px @green;
+}
+
+@keyframes battery-critical-blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.45;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   Idle Inhibitor
+========================= */
+
+#idle_inhibitor {
+    margin: 6px 3px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background-color: alpha(@mantle, 0.55);
+    color: #7cb342;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+#idle_inhibitor.activated {
+    color: @red;
+    background-color: alpha(@red, 0.15);
+}
+
+/* =========================
+   Workspace Margins
+========================= */
+
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+/* =========================
+   Custom VPN
+========================= */
+
+#custom-vpn {
+    color: @lavender;
+    box-shadow: inset 0 -2px @lavender;
+}
+
+/* =========================
+   Custom Recording - live blink
+========================= */
+
+#custom-recording {
+    color: @red;
+    background-color: alpha(@red, 0.12);
+    font-weight: bold;
+    padding: 2px 12px;
+    margin: 6px 3px;
+    border-radius: 12px;
+    animation: recording-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes recording-blink {
+    0% {
+        background-color: alpha(@red, 0.12);
+        color: @red;
+    }
+    50% {
+        background-color: alpha(@red, 0.30);
+        color: @rosewater;
+    }
+    100% {
+        background-color: alpha(@red, 0.12);
+        color: @red;
+    }
+}
+
+/* =========================
+   Tray
+========================= */
+
+#tray {
+    margin: 6px 6px 6px 3px;
+}
+
+#tray > .passive {
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+#tray > .needs-attention {
+    animation: urgent-pulse 1s ease-in-out infinite;
+}

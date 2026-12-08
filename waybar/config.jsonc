@@ -1,0 +1,62 @@
+{
+  "position": "top",
+  "height": 34,
+  "modules-center": ["hyprland/workspaces"],
+  "modules-left": ["hyprland/window"],
+  "modules-right": ["custom/recording","network","bluetooth","backlight","pulseaudio", "battery", "clock"],
+  "clock": {
+    "format": "<span foreground='#f5c2e7'><span font_family='MesloLGS Nerd Font Mono'></span>   </span>{:%a %d %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": "eww open --toggle controlcenter"
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "<span size='13000' foreground='#a6e3a1'>{icon} </span> {capacity}%",
+    "format-warning": "<span size='13000' foreground='#B1E3AD'>{icon} </span> {capacity}%",
+    "format-critical": "<span size='13000' foreground='#E38C8F'>{icon} </span> {capacity}%",
+    "format-charging": "<span size='13000' foreground='#B1E3AD'><span font_family='MesloLGS Nerd Font Mono'></span> </span>{capacity}%",
+    "format-plugged": "<span size='13000' foreground='#B1E3AD'><span font_family='MesloLGS Nerd Font Mono'></span> </span>{capacity}%",
+    "format-alt": "<span size='13000' foreground='#B1E3AD'>{icon} </span> {time}",
+    "format-full": "<span size='13000' foreground='#B1E3AD'><span font_family='MesloLGS Nerd Font Mono'></span> </span>{capacity}%",
+    "format-icons": ["<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span>"],
+    "tooltip-format": "{time}"
+  },
+"network": {
+    "format-wifi": "<span size='13000' foreground='#f5e0dc'><span font_family='MesloLGS Nerd Font Mono'></span> </span><span size='9500'>{essid}  {bandwidthDownBytes}</span>",
+    "format-ethernet": "<span size='13000' foreground='#f5e0dc'><span font_family='MesloLGS Nerd Font Mono'>󰤭</span> </span><span size='9500'>Ethernet</span>",
+    "format-linked": "{ifname} (No IP)",
+    "format-disconnected": "<span size='13000' foreground='#f5e0dc'><span font_family='MesloLGS Nerd Font Mono'></span> </span><span size='9500'>Disconnected</span>",
+    "tooltip-format-wifi": "Signal Strength: {signalStrength}%\nDownload: {bandwidthDownBits}\nUpload: {bandwidthUpBits}",
+    "interval": 1,
+    "on-click": "iwgtk"
+},
+  "pulseaudio": {
+      "format": "{icon}  {volume}%",
+      "format-muted": "<span font_family='MesloLGS Nerd Font Mono'></span>",
+      "format-icons": {
+          "default": ["<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span>", "<span font_family='MesloLGS Nerd Font Mono'></span> "]
+      },
+      "on-click": "pavucontrol"
+  },
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "<span font_family='MesloLGS Nerd Font Mono'></span>  {percent}%",
+    "tooltip": false
+},
+"bluetooth": {
+    "format": "<span font_family='MesloLGS Nerd Font Mono'></span>",
+    "format-disabled": "<span font_family='MesloLGS Nerd Font Mono'>󰂲</span>",
+    "format-connected": "<span font_family='MesloLGS Nerd Font Mono'></span> {device_alias}",
+    "tooltip-format": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "blueman-manager"
+},
+"custom/recording": {
+    "exec": "~/.config/waybar/scripts/record-status.sh",
+    "interval": 1,
+    "signal": 8
+},
+}
